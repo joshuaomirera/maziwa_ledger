@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:maziwa_ledger/providers/settings_provider.dart';
 import 'package:maziwa_ledger/providers/transaction_provider.dart';
 import 'package:maziwa_ledger/screens/add_payment_screen.dart';
 import 'package:maziwa_ledger/screens/add_purchase_screen.dart';
