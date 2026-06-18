@@ -90,19 +90,37 @@ class _AddPurchaseScreenState extends ConsumerState<AddPurchaseScreen> {
                 ),
               ],
             ),
-            if (isCustom)
+            if (isCustom) ...[
               Slider(
                 value: quantity,
                 min: 0.5,
                 max: 5.0,
                 divisions: 9,
-                label: '${quantity}L',
+                label: '${quantity.toStringAsFixed(1)}L',
                 onChanged: (value) {
                   setState(() {
                     quantity = value;
                   });
                 },
               ),
+              const SizedBox(height: 8),
+              TextField(
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: const InputDecoration(
+                  labelText: 'Quantity (L)',
+                  border: OutlineInputBorder(),
+                ),
+                controller: TextEditingController(text: quantity.toStringAsFixed(1)),
+                onChanged: (value) {
+                  final parsed = double.tryParse(value);
+                  if (parsed != null && parsed >= 0.5 && parsed <= 5.0) {
+                    setState(() {
+                      quantity = parsed;
+                    });
+                  }
+                },
+              ),
+            ],
 
             const SizedBox(height: 16),
 

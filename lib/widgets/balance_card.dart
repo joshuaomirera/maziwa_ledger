@@ -31,6 +31,10 @@ class BalanceCard extends ConsumerWidget {
           balanceText = '${Formatters.currencyFormatter.format(balance.abs())} (${Formatters.currencyFormatter.format(remainingCredit)} remaining)';
         }
 
+        final warningText = balance >= 0
+            ? (balance < settings.lowBalanceThreshold ? 'Low pre-paid balance. Consider topping up.' : null)
+            : (remainingCredit < settings.creditWarningThreshold ? 'Credit is running low. Pay soon.' : null);
+
         return Card(
           color: cardColor,
           margin: const EdgeInsets.all(16.0),
@@ -47,6 +51,18 @@ class BalanceCard extends ConsumerWidget {
                   balanceText,
                   style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
+                if (warningText != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    warningText,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: balance >= 0 ? Colors.orange.shade900 : Colors.red.shade900,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ],
             ),
           ),

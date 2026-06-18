@@ -17,6 +17,9 @@ class _AddPaymentScreenState extends ConsumerState<AddPaymentScreen> {
   String method = AppConstants.paymentMethodCash;
   String reference = '';
   String notes = '';
+  String? referenceError;
+
+  bool get isMpesa => method == AppConstants.paymentMethodMpesa;
 
   @override
   Widget build(BuildContext context) {
@@ -83,14 +86,18 @@ class _AddPaymentScreenState extends ConsumerState<AddPaymentScreen> {
             const SizedBox(height: 16),
 
             // Reference/Notes
-            if (method == AppConstants.paymentMethodMpesa)
+            if (isMpesa)
               TextField(
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'M-Pesa Transaction ID',
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
+                  errorText: referenceError,
                 ),
                 onChanged: (value) {
-                  reference = value;
+                  setState(() {
+                    reference = value.trim();
+                    referenceError = null;
+                  });
                 },
               )
             else
@@ -116,8 +123,19 @@ class _AddPaymentScreenState extends ConsumerState<AddPaymentScreen> {
 
                         if (balanceState is! AsyncData<double>) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Balance is loading, please try again')),);
+                            const SnackBar(content: Text('Balance is loading, please try again')),
+                          );
                           return;
+                        }
+
+                        if (isMpesa) {
+                          final validReference = RegExp(r'^[A-Za-z0-9]{10,12}\$');
+                          if (!validReference.hasMatch(reference)) {
+                            setState(() {
+                              referenceError = 'Enter a 10-12 character alphanumeric M-Pesa ID';
+                            });
+                            return;
+                          }
                         }
 
                         final currentBalance = balanceState.value;
@@ -128,7 +146,7 @@ class _AddPaymentScreenState extends ConsumerState<AddPaymentScreen> {
                           amount: amount,
                           type: AppConstants.transactionTypePayment,
                           method: method,
-                          reference: method == AppConstants.paymentMethodMpesa ? reference : (notes.isEmpty ? null : notes),
+                          reference: isMpesa ? reference : (notes.isEmpty ? null : notes),
                           balanceAfter: newBalance,
                           createdAt: DateTime.now(),
                           updatedAt: DateTime.now(),

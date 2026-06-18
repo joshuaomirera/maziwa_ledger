@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:maziwa_ledger/providers/transaction_provider.dart';
 import 'package:maziwa_ledger/screens/add_payment_screen.dart';
 import 'package:maziwa_ledger/screens/add_purchase_screen.dart';
+import 'package:maziwa_ledger/screens/settings_screen.dart';
 import 'package:maziwa_ledger/screens/transaction_history_screen.dart';
 import 'package:maziwa_ledger/utils/constants.dart';
 import 'package:maziwa_ledger/widgets/balance_card.dart';
@@ -20,6 +21,15 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text(AppConstants.appName),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SettingsScreen()),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.history),
             onPressed: () {

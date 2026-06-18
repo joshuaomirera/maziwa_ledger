@@ -87,6 +87,22 @@ class DatabaseService {
     await db.delete('transactions', where: 'id = ?', whereArgs: [id]);
   }
 
+  static Future<void> recalculateBalances() async {
+    final db = await database;
+    final maps = await db.query('transactions', orderBy: 'timestamp ASC, id ASC');
+
+    double runningBalance = 0.0;
+    for (final map in maps) {
+      runningBalance += map['amount'] as double;
+      await db.update(
+        'transactions',
+        {'balanceAfter': runningBalance},
+        where: 'id = ?',
+        whereArgs: [map['id']],
+      );
+    }
+  }
+
   // Settings operations
   static Future<AppSettings?> getSettings() async {
     final db = await database;

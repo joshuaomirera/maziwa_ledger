@@ -213,9 +213,9 @@ class AppSettings {
 |-----------|------------|-------|
 | **Framework** | Flutter 4.x | Android + Windows Desktop targets |
 | **State Management** | Riverpod | Reactive balance and history updates |
-| **Local Database** | Isar (NoSQL) | High-performance, offline-first persistence |
+| **Local Database** | SQLite via `sqflite` | Local offline-first persistence for transactions and settings |
 | **Date/Time** | `intl` package | Formatting and localisation |
-| **Export** | `pdf` / `share_plus` packages | CSV/PDF generation and sharing |
+| **Export** | Planned: `pdf` / `share_plus` | Export/share support is a future enhancement |
 
 ### v2.0 (Cloud Sync)
 
@@ -267,11 +267,10 @@ class AppSettings {
 - "Save" button.
 
 #### 4. Transaction History Screen
-- Infinite scroll list (descending by date).
+- Chronological list (descending by date).
 - Filter chips: All / Purchases / Payments.
-- Filter by date range.
 - Tap a transaction for full detail (edit / soft-delete, admin only).
-- Export button (CSV/PDF/text summary).
+- Planned: date-range filtering and export summary support.
 
 #### 5. Farmer's Quick-View Screen
 - High-contrast, large-text layout.
@@ -306,9 +305,9 @@ class AppSettings {
 ### Phase 3 — Polish & Alerts (Week 3)
 - State-based colour theming (green / amber / red).
 - Low-balance and credit warnings.
-- Farmer's Quick-View screen.
 - Back-dating support.
-- Export (text summary for WhatsApp sharing; PDF).
+- Settings screen for price, credit, and warning thresholds.
+- Planned: Farmer's Quick-View screen and export summary support.
 
 ### Phase 4 — Sync & Authentication (Week 4) *(Optional v1.0, Required v2.0)*
 - Integrate Firebase Authentication.

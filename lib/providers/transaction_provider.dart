@@ -23,7 +23,7 @@ class TransactionNotifier extends StateNotifier<AsyncValue<List<Transaction>>> {
 
   Future<void> addTransaction(Transaction transaction) async {
     try {
-      // Calculate balance after
+      // Calculate balance after for the new transaction.
       final currentBalance = await DatabaseService.calculateCurrentBalance();
       final newTransaction = Transaction(
         timestamp: transaction.timestamp,
@@ -39,7 +39,8 @@ class TransactionNotifier extends StateNotifier<AsyncValue<List<Transaction>>> {
       );
 
       await DatabaseService.addTransaction(newTransaction);
-      await loadTransactions(); // Refresh list
+      await DatabaseService.recalculateBalances();
+      await loadTransactions();
     } catch (e, stack) {
       state = AsyncValue.error(e, stack);
     }
@@ -61,6 +62,7 @@ class TransactionNotifier extends StateNotifier<AsyncValue<List<Transaction>>> {
         updatedAt: transaction.updatedAt,
       );
       await DatabaseService.updateTransaction(updatedTransaction);
+      await DatabaseService.recalculateBalances();
       await loadTransactions();
     } catch (e, stack) {
       state = AsyncValue.error(e, stack);
